@@ -9,19 +9,19 @@ export default function Home() {
   const [userData, setUserData] = useState(null)
 
   async function handleSearch(event) {
-    event.preventDefault()
-    if (!user) return;
+    event.preventDefault() // Stop app from refreshing
+
+    if (!user) return; //User clicks search without typing
     console.log(`Searching for Github user ${user}...`)
     
-    setLoading(true)
+    setLoading(true) //Show the user that the app is searching
     setError('')
     try {
-      const response = await fetch(`https://api.github.com/users/${user}`)
-
-      if (!response.ok) {
+      const response = await fetch(`https://api.github.com/users/${user}`) //.Making a request to Github
+      console.log(response)
+      if (!response.ok) { // In case we get an error
         throw new Error(response.status === 404 ? 'User Not Found. Try Again' : 'Error fetching user')
       }
-
       const data = await response.json()
       console.log(data)
       setUserData(data)
